@@ -68,77 +68,77 @@ There are two basic sub-models:
 
 ##### WAVETRISK 0.1
 - 2D shallow water equations on the plane. Implemented in `matlab`.
-
+å
 ## Contents 
-[1. Standard test cases](#markdown-header-1-standard-test-cases)
->[1.1 climate](#markdown-header-11-climate)   
->[1.2 DCMIP2008c5](#markdown-header-12-dcmip2008c5)  
->[1.3 DCMIP1012c4](#markdown-header-13-dcmip1012c4)  
->[1.4 drake](#markdown-header-14-drake)  
->[1.5 flat projection data](#markdown-header-15-flat-projection-data)     
->[1.6 jet](#markdown-header-16-jet)  
->[1.7 make NCAR topo](#markdown-header-17-make-ncar-topo)    
->[1.8 seamount](#markdown-header-18-seamount)     
->[1.9 spherical harmonics](#markdown-header-19-spherical-harmonics)    
->[1.10 tke1d](#markdown-header-110-tke1d)     
->[1.11 upwelling](#markdown-header-111-upwelling)
+[1. Standard test cases](#1-standard-test-cases)
+>[1.1 climate](#11-climate)   
+>[1.2 DCMIP2008c5](#12-dcmip2008c5)  
+>[1.3 DCMIP1012c4](#13-dcmip1012c4)  
+>[1.4 drake](#14-drake)  
+>[1.5 flat projection data](#15-flat-projection-data)     
+>[1.6 jet](#16-jet)  
+>[1.7 make NCAR topo](#17-make-ncar-topo)    
+>[1.8 seamount](#18-seamount)     
+>[1.9 spherical harmonics](#19-spherical-harmonics)    
+>[1.10 tke1d](#110-tke1d)     
+>[1.11 upwelling](#111-upwelling)
    
-[2. Compiling](#markdown-header-2-compiling)     
->[2.1 Parallel and serial version flags](#markdown-header-21-parallel-and-serial-versions-flags)   
->[2.2 Load balancing](#markdown-header-22-load-balancing)        
->[2.3 Optimization](#markdown-header-23-optimization)  
->[2.4 Coarsest grid](#markdown-header-24-coarsest-grid)   
->[2.5 Examples](#markdown-header-25-examples)    
+[2. Compiling](#2-compiling)     
+>[2.1 Parallel and serial version flags](#21-parallel-and-serial-versions-flags)   
+>[2.2 Load balancing](#22-load-balancing)        
+>[2.3 Optimization](#23-optimization)  
+>[2.4 Coarsest grid](#24-coarsest-grid)   
+>[2.5 Examples](#25-examples)    
 
-[3. Running](#markdown-header-3-running)  
->[3.1 How to prepare working directory](#markdown-header-31-how-to-prepare-working-directory)  
->[3.2 Checkpointing and restarting](#markdown-header-32-checkpointing-and-restarting)    
->[3.3 mpi examples](#markdown-header-33-mpi-examples)  
->[3.4 ampi examples (experimental)](#markdown-header-34-ampi-examples-experimental)  
+[3. Running](#3-running)  
+>[3.1 How to prepare working directory](#31-how-to-prepare-working-directory)  
+>[3.2 Checkpointing and restarting](#32-checkpointing-and-restarting)    
+>[3.3 mpi examples](#33-mpi-examples)  
+>[3.4 ampi examples (experimental)](#34-ampi-examples-experimental)  
 
-[4. Post-processing](#markdown-header-4-post-processing)  
->[4.1 Viewing spherical data with paraview](#markdown-header-41-viewing-spherical-data-with-paraview)   
->[4.2 Data analysis of vtk files using python scripts](#markdown-header-42-data-analysis-of-vtk-files-using-python-scripts)   
->[4.3 Spherical harmonics global and local spectral analysis](#markdown-header-43-spherical-harmonics-global-and-local-spectral-analysis) 
+[4. Post-processing](#4-post-processing)  
+>[4.1 Viewing spherical data with paraview](#41-viewing-spherical-data-with-paraview)   
+>[4.2 Data analysis of vtk files using python scripts](#42-data-analysis-of-vtk-files-using-python-scripts)   
+>[4.3 Spherical harmonics global and local spectral analysis](#43-spherical-harmonics-global-and-local-spectral-analysis) 
 
-[5. Atmosphere model specifics](#markdown-header-5-atmosphere-model-specifics)   
->[5.1 Physics models for the atmosphere](#markdown-header-51-physics-models-for-the-atmosphere)  
->[5.2 NCAR topography](#markdown-header-52-ncar-topography)    
->[5.3 Subgrid scale orography](#markdown-header-53-subgrid-scale-orography)  
+[5. Atmosphere model specifics](#5-atmosphere-model-specifics)   
+>[5.1 Physics models for the atmosphere](#51-physics-models-for-the-atmosphere)  
+>[5.2 NCAR topography](#52-ncar-topography)    
+>[5.3 Subgrid scale orography](#53-subgrid-scale-orography)  
 
-[6. Ocean model specifics](#markdown-header-6-ocean-model-specifics)     
->[6.1 Barotropic-baroclinic mode splitting](#markdown-header-61-barotropic-baroclinic-mode-splitting)  
->[6.2 Vertical turbulent diffusion model and surface fluxes](#markdown-header-62-vertical-turbulent-diffusion-model-and-surface-fluxes)     
->[6.3 Penalization of solid boundaries](#markdown-header-63-penalization-of-solid-boundaries)  
+[6. Ocean model specifics](#6-ocean-model-specifics)     
+>[6.1 Barotropic-baroclinic mode splitting](#61-barotropic-baroclinic-mode-splitting)  
+>[6.2 Vertical turbulent diffusion model and surface fluxes](#62-vertical-turbulent-diffusion-model-and-surface-fluxes)     
+>[6.3 Penalization of solid boundaries](#63-penalization-of-solid-boundaries)  
 
-[7. Model details](#markdown-header-7-model-details)     
->[7.1 Prognostic variables](#markdown-header-71-prognostic-variables)   
->[7.2 Parameters](#markdown-header-72-parameters)  
->[7.3 Horizontal coordinates](#markdown-header-73-horizontal-coordinates)   
->[7.4 Vertical coordinates](#markdown-header-74-vertical-coordinates)   
->[7.5 Horizontal grid structure](#markdown-header-75-horizontal-grid-structure)  
->[7.6 Basic grid data types](#markdown-header-76-basic-grid-data-types)  
->[7.7 Grid elements](#markdown-header-77-grid-elements)   
->[7.8 Indexing of grid elements and neighbours](#markdown-header-78-indexing-of-grid-elements-and-neighbours)     
->[7.9 Domain boundary cells](#markdown-header-79-domain-boundary-cells)   
->[7.10 Calculations on adapted grid](#markdown-header-710-calculations-on-adapted-grid)     
->[7.11 Diagnostic variables](#markdown-header-711-diagnostic-variables)  
->[7.12 Horizontal diffusion](#markdown-header-712-horizontal-diffusion)
+[7. Model details](#7-model-details)     
+>[7.1 Prognostic variables](#71-prognostic-variables)   
+>[7.2 Parameters](#72-parameters)  
+>[7.3 Horizontal coordinates](#73-horizontal-coordinates)   
+>[7.4 Vertical coordinates](#74-vertical-coordinates)   
+>[7.5 Horizontal grid structure](#75-horizontal-grid-structure)  
+>[7.6 Basic grid data types](#76-basic-grid-data-types)  
+>[7.7 Grid elements](#77-grid-elements)   
+>[7.8 Indexing of grid elements and neighbours](#78-indexing-of-grid-elements-and-neighbours)     
+>[7.9 Domain boundary cells](#79-domain-boundary-cells)   
+>[7.10 Calculations on adapted grid](#710-calculations-on-adapted-grid)     
+>[7.11 Diagnostic variables](#711-diagnostic-variables)  
+>[7.12 Horizontal diffusion](#712-horizontal-diffusion)
 
-[8. Paraview visualization](#markdown-header-8-paraview-visualization)     
->[ 8.1 Selecting objects to display](#markdown-header-81-selecting-objects-to-display)  
->[ 8.2 Overlaying topography](#markdown-header-82-overlaying-topography)   
->[ 8.3 Display time](#markdown-header-83-display-time)  
->[ 8.4 Display text](#markdown-header-84-display-text)  
->[ 8.5 Edit color bar](#markdown-header-85-edit-color-bar)  
->[ 8.6 Number format](#markdown-header-86-number-format)  
->[ 8.7 Surface plots](#markdown-header-87-surface-plots)  
->[ 8.8 Slices through 3D data](#markdown-header-88-slices-through-3d-data)  
->[ 8.9 Transform data](#markdown-header-89-transform-data)  
->[ 8.10 Save current view point](#markdown-header-810-save-current-view-point)  
->[ 8.11 Python scripting](#markdown-header-811-python-scripting)  
->[ 8.12 Save animation](#markdown-header-812-save-animation)  
->[ 8.13 Save state](#markdown-header-813-save-state)  
+[8. Paraview visualization](#8-paraview-visualization)     
+>[ 8.1 Selecting objects to display](#81-selecting-objects-to-display)  
+>[ 8.2 Overlaying topography](#82-overlaying-topography)   
+>[ 8.3 Display time](#83-display-time)  
+>[ 8.4 Display text](#84-display-text)  
+>[ 8.5 Edit color bar](#85-edit-color-bar)  
+>[ 8.6 Number format](#86-number-format)  
+>[ 8.7 Surface plots](#87-surface-plots)  
+>[ 8.8 Slices through 3D data](#88-slices-through-3d-data)  
+>[ 8.9 Transform data](#89-transform-data)  
+>[ 8.10 Save current view point](#810-save-current-view-point)  
+>[ 8.11 Python scripting](#811-python-scripting)  
+>[ 8.12 Save animation](#812-save-animation)  
+>[ 8.13 Save state](#813-save-state)  
 
 ## 1. Standard test cases
 Test cases are defined in separate subdirectories of `test/` (e.g. `test/climate`).  Each test case consists of three files:
@@ -147,7 +147,7 @@ Test cases are defined in separate subdirectories of `test/` (e.g. `test/climate
 3. An example input parameter file: file `test_case.in`. This file is test-case specific and defines parameters that are likely to be modified for different runs.
 New test cases can be defined by including a new sub-directory in `~/wavetrisk_hydrostatic/test` and adding the three files above.
 ### 1.1 climate  
-Climate simulation for global atmosphere using Held and Suarez (1994) or Simple Physics (Hourdin 1993) subgrid scale model. Can also use multiscale NCAR topography. See [Section 5](#markdown-header-5-atmosphere-model-specifics)  for details of the sub-models. 
+Climate simulation for global atmosphere using Held and Suarez (1994) or Simple Physics (Hourdin 1993) subgrid scale model. Can also use multiscale NCAR topography. See [Section 5](#5-atmosphere-model-specifics)  for details of the sub-models. 
 ### 1.2 DCMIP2008c5  
 DCMIP 2008 test case 5: mountain-induced Rossby wave
 ### 1.3 DCMIP1012c4  
@@ -159,7 +159,7 @@ Post-processing of checkpoint data to calculate flat projection to longitude-lat
 ### 1.6 jet  
 Baroclinic jet test case based on the beta plane configuration in Soufflet et al (Ocean Modelling 98, 36-50, 2016). Used in [Kevlahan and Lemarié (2022)](http:doi.org/10.5194/gmd-15-6521-2022).   
 ### 1.7 make NCAR topo
-Computes and saves NCAR topography data (see [Section 5.2](#markdown-header-52-ncar-topography)). 
+Computes and saves NCAR topography data (see [Section 5.2](#52-ncar-topography)). 
 ### 1.8 seamount  
 Seamount test case evaluates pressure gradient error (Beckmann and Haidvogel 1993). An isolated Gaussian bathymetry with flat isopycnals and hybrid sigma coordinates in z (vertical levels not aligned with isopycnals). Used in [Kevlahan and Lemarié (GMD 15 2022)](http:doi.org/10.5194/gmd-15-6521-2022).
 ### 1.9 spherical harmonics 
@@ -286,7 +286,7 @@ If running with bathymetry data (e.g. incompressible tsunami test case) you need
     ln -s ../extern/bathymetry/2arcminutes.smoothed bathymetry (to use 2 arcminute etopo topography data)
 </code>
 </pre>
-See [Section 5.2](#markdown-header-52-ncar-topography) for instruction on how to use NCAR global topography data.
+See [Section 5.2](#52-ncar-topography) for instruction on how to use NCAR global topography data.
 5. Ensure that `gtar` is installed (required for file tar-ing and compression).
 ### 3.2 Checkpointing and restarting  
 The code checkpoints the data at an interval defined by the test case.  The full state of the simulation is saved by `io.f90/dump_adapt_mpi` and read in again by `io.f90/load_adapt_mpi`.
@@ -464,7 +464,7 @@ An example matlab m-file `spherical_harmonic_analysis.m` is also provided for vi
  
 ## 5. Atmosphere model specifics
 ### 5.1 Physics models for the atmosphere
-Physics submodels for the atmosphere (e.g. turbulent vertical diffusion of temperature and momentum, seasons, orbit, radiation, convection ) are defined in the directory `~/wavetrisk_hydrostatic/src/physics`.  The atmosphere physics model is turned by including the following line in the test case (see [Section 1.1](#markdown-header-11-climate)):
+Physics submodels for the atmosphere (e.g. turbulent vertical diffusion of temperature and momentum, seasons, orbit, radiation, convection ) are defined in the directory `~/wavetrisk_hydrostatic/src/physics`.  The atmosphere physics model is turned by including the following line in the test case (see [Section 1.1](#11-climate)):
 <pre>
 <code>
     physics_model = .true.
@@ -565,7 +565,7 @@ SSO parameterization based on ([Lott and Miller 1997](http:doi.org/10.1002/qj.49
     sso = .true.
 </code>
 </pre>
-which also requires `NCAR_topo=.true.` and the multiscale NCAR global topography data (See [Section 5.2](#markdown-header-52-ncar-topography)).
+which also requires `NCAR_topo=.true.` and the multiscale NCAR global topography data (See [Section 5.2](#52-ncar-topography)).
 
 A test case using the SSO  must initialize and update at each time step the four statistical quantities mu, theta, gamma and sigma required for the SSO model:
 <pre>
@@ -576,7 +576,7 @@ A test case using the SSO  must initialize and update at each time step the four
     sso_param(S_SIGMA)%data(d)%elts
 </code>
 </pre>
-by calling the subroutine `cal_sso_param` included in the `sso_mod` module. This is done in the routines `/test_case_module/apply_initial_conditions_case` and `/test_case_module/update_case` of the test case (see [Section 1.1](#markdown-header-11-climate) for an example).
+by calling the subroutine `cal_sso_param` included in the `sso_mod` module. This is done in the routines `/test_case_module/apply_initial_conditions_case` and `/test_case_module/update_case` of the test case (see [Section 1.1](#11-climate) for an example).
 ## 6. Ocean model specifics
 ### 6.1 Barotropic-baroclinic mode splitting 
 Incompressible (i.e. ocean) simulations can be run with 2D barotropic - 3D baroclinic mode splitting to avoid the stability constraint of the fast external mode with speed c = sqrt(g H). Setting <code>mode_split = .true.</code> chooses mode splitting, which integrates the barotropic component implicitly in time on the slow geostrophic time scale. The computation is stable with CFL_barotropic = sqrt(g H) dt/dx < = 30, and often at larger values. The method is similar to the "implicit free surface" option in MITgcm.  The splitting usese a semi-implicit theta-method for the barotropic mode, with parameters theta1 (for the external pressure gradient) and theta2 for the barotropic flow divergence.  Theta1 = theta2 = 1 gives a backwards Euler (fully implicit scheme), and theta1 > 0.5, theta2 > 0.5 is necessary for stability.  The default values are theta1 = theta2 = 1.
@@ -621,9 +621,9 @@ The zero level of the vertical coordinate is at mean sea level and vertical laye
 The vertical coordinates are Lagrangian (i.e. they move as material surfaces) with periodic conservative remapping onto a target (e.g. initial grid).  A collection of different conservative piecewise remapping routines are available in <code>src/remap.f90</code>.
 ### 7.5 Horizontal grid structure  
 The icosahedron is divided into a network of ten regular lozenge grids (with the exception of the two `POLE`). Each lozenge is then divided into <code>N_SUB_DOM = 2<sup>2 DOMAIN_LEVEL</sup> </code> regular sub-domains with the number of subdomains on each processor given by `n_domain(rank+1)`. The lozenges are in turn composed of patches of sub-lozenges, each composed of two triangular (primal) cells.  The lozenge cells each include one hexagon centre `NODE` (for scalars), three `EDGES` (for velocities/fluxes) and 
-two triangle centre `NODE`s (for circulation). (See Sections [7.7](#markdown-header-77-grid-elements) and [7.8](#markdown-header-78-indexing-of-grid-elements-and-neighbours).)
+two triangle centre `NODE`s (for circulation). (See Sections [7.7](#77-grid-elements) and [7.8](#78-indexing-of-grid-elements-and-neighbours).)
 
-There are two special nodes called <code>POLE</code>s. One connects the five lozenge vertices at the top of the network and the other connects the five lozenge grid vertices at the bottom of the network. The network is oriented so the `POLE` nodes are at the geographic north and south poles. The north pole and south poles are stored in the <code>NORTHWEST</code> and <code>SOUTHEAST</code> corner boundaries of two domains. The domains containing poles have <code>grid(d)%pole_master(c/2-2) = .true.</code>, where `c = NORTHWEST</code> or <code>SOUTHEAST`. Applying a routine to the boundaries with options `st = 0, en = 1` applies it to the poles. The boundary choice `(0,1)` should NOT be used for routines that modify variables defined at edges since the poles do not have associated edges (see [Section 7.10](#markdown-header-710-calculations-on-adapted-grid)). The routine apply_to_pole can be used when you do not want to apply a routine only to the poles.
+There are two special nodes called <code>POLE</code>s. One connects the five lozenge vertices at the top of the network and the other connects the five lozenge grid vertices at the bottom of the network. The network is oriented so the `POLE` nodes are at the geographic north and south poles. The north pole and south poles are stored in the <code>NORTHWEST</code> and <code>SOUTHEAST</code> corner boundaries of two domains. The domains containing poles have <code>grid(d)%pole_master(c/2-2) = .true.</code>, where `c = NORTHWEST</code> or <code>SOUTHEAST`. Applying a routine to the boundaries with options `st = 0, en = 1` applies it to the poles. The boundary choice `(0,1)` should NOT be used for routines that modify variables defined at edges since the poles do not have associated edges (see [Section 7.10](#710-calculations-on-adapted-grid)). The routine apply_to_pole can be used when you do not want to apply a routine only to the poles.
 
 The coarsest level <code>MIN_LEVEL = DOMAIN_LEVEL + PATCH_LEVEL + 1</code> with <code>PATCH_LEVEL>=2</code>. The geometry of this coarsest level may be optimized by reading in a Heikes & Randall (1995) (`optimize_grid = HR_GRID`) grid of resolution `MIN_LEVEL-1` or using the Xu (2006) smoothing algorithm (<code>optimize_grid = XU_GRID</code>). The total number of domains is 
 <pre>
@@ -639,11 +639,11 @@ The data structure on each domain `d` is selected as `grid(d)` or `dom=grid(d)`,
 </code>
 </pre>
 
-The domains are the basic unit of parallelization, and domains are distributed over cores for load balancing. See Sections [2.2](#markdown-header-24-coarsest-grid) and [2.4](#markdown-header-24-coarsest-grid) for details of how the mpi parallelization uses the domain and patch hybrid data structure. 
+The domains are the basic unit of parallelization, and domains are distributed over cores for load balancing. See Sections [2.2](#24-coarsest-grid) and [2.4](#24-coarsest-grid) for details of how the mpi parallelization uses the domain and patch hybrid data structure. 
 
 If <code>optmize_grid = NONE</code> the coarsest grid is just the grid produced by bisecting the icosahedron the `MIN_LEVEL` times. The size of patches is PATCH_LEVEL (e.g. if <code>PATCH_LEVEL = 2</code> then the patches are `4x4`).  The larger <code>PATCH_LEVEL</code> is the fewer levels of tree structure must be 
 traversed before reaching a uniform grid (which will in general contain inactive nodes).  Each computation patch element is made up of one node for scalars and three edges for vectors
-<code>U, V, W</code> (see also [Section 7.7](#markdown-header-77-grid-elements)).
+<code>U, V, W</code> (see also [Section 7.7](#77-grid-elements)).
 ### 7.6 Basic grid data types 
 <code>Type(Coord_Array)</code> has components <code>elts(:)%length</code> (where <code>elts</code> is <code>Type(Coord)</code> array of <code>x%y%z</code> coordinates on the sphere for each grid element and length is an integer giving the size of `elts`).
 
@@ -820,7 +820,7 @@ By default fields are calculated and operators are applied on the `ENTIRE` grid 
 
 This means that some operations on the entire grid could produce intermediate overflows, `inf/NaN`, or invalid indices due to incorrect values at these nodes or their neighbours, even though default values have been set to "reasonable" default values when the grid is extended during adaptivity. Functions and subroutines should take this into account.  Similarly, circulation, vorticity and qe (potential vorticity are first computed incorrectly at pentagon points in `step1` (or `cal_vort`) and then corrected in `post_step1` (or `post_vort`).
 ### 7.11 Diagnostic variables
-Diagnostic variables are derived from the prognostic variables defined in [Section 7.1](#markdown-header-71-prognostic-variables). Diagnostic variables (or quantities) include temperature, zonal velocity, meridional velocity, `OMEGA` (vertical velocity `D_t P = OMEGA [Pa/s]`), vorticity, eddy kinetic energy, eddy momentum flux. Many of these diagnostics are computed in provided routines (e.g. in the data saving routines `write_tri`, or dedicated routines such as `omega_velocity`). Routines for test case specific diagnostic variables are usually provided in the file `test_case_module.f90` for that test case. You can also compute diagnostic quantities from vtk files during post-processing in paraview, python, or matlab (see [Section 4](#markdown-header-4-post-processing)).
+Diagnostic variables are derived from the prognostic variables defined in [Section 7.1](#71-prognostic-variables). Diagnostic variables (or quantities) include temperature, zonal velocity, meridional velocity, `OMEGA` (vertical velocity `D_t P = OMEGA [Pa/s]`), vorticity, eddy kinetic energy, eddy momentum flux. Many of these diagnostics are computed in provided routines (e.g. in the data saving routines `write_tri`, or dedicated routines such as `omega_velocity`). Routines for test case specific diagnostic variables are usually provided in the file `test_case_module.f90` for that test case. You can also compute diagnostic quantities from vtk files during post-processing in paraview, python, or matlab (see [Section 4](#4-post-processing)).
 
 For computing quantities integrated over the entire adapted grid, you should use `integrate_tri` (`fun, zlev`), which integrates the function defined by the routine fun over the entire adaptive triangular grid at vertical level `zlev`.  The routine integrate_hex (`fun, zlev, level`) integrates fun on the grid defined at scale level and vertical level `zlev`.  Note that the triangular cells are not overlapping, but the hexagonal cells overlap between levels.  To compute over a portion of the grid, modify fun by including the appropriate mask.
 ### 7.12 Horizontal diffusion
