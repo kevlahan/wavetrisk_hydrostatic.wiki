@@ -196,7 +196,6 @@ Serial (rimarily for testing:
 <code>
     git clone https://github.com/UIUC-PPL/charm 
     cd charm/ 
-    git fetch  &&  git checkout pieglobals-testing  (pieglobals are not included by default in version 7.0)
 </code>
 </pre>
 To build for a local machine ("standalone") with gfortran:
