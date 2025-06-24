@@ -889,12 +889,12 @@ Use `Interpret values as categories` for simple display of grid resolution level
 ### 8.7 Surface plots
 Ensure you click "apply" in "Properties" to be able to use filters (like contour or smoothing).
 1. Use `View -> Equalize views` to ensure equal window sizes.
-2. Set axis labels to 40 points, colorbar thickness to 30 and length to 0.6 (in general). Check labels are clear when included in paper/talk.
+2. Set axis labels to 20 points, colorbar thickness to 8 and length to 0.6 (in general). 
 3. Use `surface` (not `slice`).
 4. `View -> Light` inspector. In `Key` set `Int` to 1 to avoid dim colors. 
    Could also adjust Ele and Azi to ensure direct light (e.g. 0, 0 for z view).
 5. `View -> unclick Show frame decorations`.
-6. Print screenshot in `.png` format with compression set to 0 (no compression).
+6. To avoid problems with unpredictable changes in font sizes, it is best to choose `View->Full Screen (layout)` and then simply take a screenshot of the desired area with the mouse.
 
 ### 8.8 Slices through 3D data
 1. Load dataset (e.g., `*.vti`), click `Apply` in "Properties".
@@ -906,7 +906,11 @@ Ensure you click "apply" in "Properties" to be able to use filters (like contour
 6. Select depth in "Origin" boxes (e.g., `[0,0,1]` for P/Ps = 1 for a horizontal slice).
 Don't forget to rescale vertical data as appropriate (e.g. by factor 100 in z direction for P/Ps data).
 7. Select variable (e.g., `Vorticity`).
-7. Click `Apply`.
+8. In `Properties` panel check `Data Axes Grid`, then click `Edit` and click gear to get all options. Set font sizes (e.g., 20 for `Title font`, 18 for `Axis Labels`, set `Axes To Label` (e.g., `Min-Y`, `Min-Z`).
+9. In `Background` unclick `Use Color Palette for Background` and set background colour to white.  
+10. Click `Apply`.
+11. `View -> unclick Show frame decorations`.
+12. To avoid problems with unpredictable changes in font sizes, it is best to choose `View->Full Screen (layout)` and then simply take a screenshot of the desired area with the mouse.
 
 ### 8.9 Transform data
     Filter -> Alphabetical -> Cell Data to Point Data
