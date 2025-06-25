@@ -137,8 +137,9 @@ There are two basic sub-models:
 >[ 8.9 Transform data](#89-transform-data)  
 >[ 8.10 Save current view point](#810-save-current-view-point)  
 >[ 8.11 Python scripting](#811-python-scripting)  
->[ 8.12 Save animation](#812-save-animation)  
->[ 8.13 Save state](#813-save-state)  
+>[ 8.12 Save figure](#812-save-figure)  
+>[ 8.13 Save animation](#813-save-animation)  
+>[ 8.14 Save state](#814-save-state)  
 
 ## 1. Standard test cases
 Test cases are defined in separate subdirectories of `test/` (e.g. `test/climate`).  Each test case consists of three files:
@@ -876,81 +877,142 @@ Uses `printf` format (e.g. `%4.2f`). Use shift and scale to convert filenumber t
 Need to click on `Apply` in `Properties` to be able to format font and location.  Font size 22 points is a good choice for text in axes and labels.
 
 ### 8.5 Edit color bar
-    View -> Color Map Editor 
+    View -> Color Map Editor
 Click on `rainbow` with black e (upper right) to edit color bar legend. Click on `Gear` to get all properties. 
 Usually want to unclick `Add Range Labels`. Click on `heart` to change the colour palette: `Rainbow Desaturated` is a good choice in general.
 
 ### 8.6 Number format
-Paraview uses printf formats: e.g. `%6.3f` (standard) or `%2.0e` (scientific notation).
+Paraview uses printf formats: e.g. `%1.1f` (standard) or `%1.0e` (scientific notation).
 `%#f` always prints decimal point (usually don't want that!).
 
 Use `Interpret values as categories` for simple display of grid resolution levels.
 
 ### 8.7 Surface plots
-Ensure you click "apply" in "Properties" to be able to use filters (like contour or smoothing).
-1. Use `View -> Equalize views` to ensure equal window sizes.
-2. Set axis labels to 20 points, colorbar thickness to 8 and length to 0.6 (in general). 
-3. Use `surface` (not `slice`).
-4. `View -> Light` inspector. In `Key` set `Int` to 1 to avoid dim colors. 
-   Could also adjust Ele and Azi to ensure direct light (e.g. 0, 0 for z view).
-5. `View -> unclick Show frame decorations`.
-6. To avoid problems with unpredictable changes in font sizes, it is best to choose `View->Full Screen (layout)` and then simply take a screenshot of the desired area with the mouse.
+Ensure you click "apply" in `Properties` to be able to use filters (like contour or smoothing).
+
+    View -> Equalize views to ensure equal window sizes 
+
+    Set axis labels to 20 points, colorbar thickness to 8 and length to 0.6 (in general)
+
+    surface (not slice) 
+
+    View -> Light inspector
+
+In `Key` set `Int` to 1 to avoid dim colors.  Could also adjust `Ele` (elevation) and `Azi` (azimuth) to ensure direct light (e.g. 0, 0 for z view).
 
 ### 8.8 Slices through 3D data
-1. Load dataset (e.g., `*.vti`), click `Apply` in "Properties".
-2. Add `Slice` filter and click open `Eye` in pipeline.
-3. In `Properties` panel select `Slice type -> Plane`.
-4. In `Plane parameters` panel unclick `Show plane` and select appropriate direction
-(`X Normal` for zonal slice, `Y Normal` for meridional slice, `Z Normal` for horizontal slice).
-5. Click appropriate `View direction` (`-X` for zonal slice, `-Y` for meridional slice, `-Z` for horizontal slice).
-6. Select depth in "Origin" boxes (e.g., `[0,0,1]` for P/Ps = 1 for a horizontal slice).
-Don't forget to rescale vertical data as appropriate (e.g. by factor 100 in z direction for P/Ps data).
-7. Select variable (e.g., `Vorticity`).
-8. In `Properties` panel check `Data Axes Grid`, then click `Edit` and click gear to get all options. Set font sizes (e.g., 20 for `Title font`, 18 for `Axis Labels`, set `Axes To Label` (e.g., `Min-Y`, `Min-Z`).
-9. In `Background` unclick `Use Color Palette for Background` and set background colour to white.  
-10. Click `Apply`.
-11. `View -> unclick Show frame decorations`.
-12. To avoid problems with unpredictable changes in font sizes, it is best to choose `View->Full Screen (layout)` and then simply take a screenshot of the desired area with the mouse.
+To view a slice through a 3D dataset (e.g., a horizontal or vertical plane at a specified location):
+<pre>
+<code>
+    Load dataset (e.g., *.vti), click Apply in Properties
 
+    Add Slice filter and click open Eye in pipeline
+
+    In Properties panel select Slice type -> Plane
+
+    In Plane parameters panel unclick Show plane and select appropriate direction (X Normal for zonal slice, Y Normal for meridional slice, Z Normal for horizontal slice)
+
+    Click appropriate View direction (-X for zonal slice, -Y for meridional slice, -Z for     horizontal slice)
+  
+    Select depth in Origin boxes (e.g., [0,0,1] for P/Ps = 1 for a horizontal slice)
+
+    Don't forget to rescale vertical data as appropriate (e.g. by factor 100 in z direction for P/Ps data)
+
+    Select variable (e.g., Vorticity)
+
+    In Properties panel check Data Axes Grid, then click Edit and click Gear to get all options. Set font sizes (e.g., 20 for `Title font`, 18 for Axis Labels)
+    
+    Set Axes To Label (e.g., Min-Y, Min-Z)
+
+    In Background unclick Use Color Palette for Background and set background colour to white 
+
+    Click Apply
+</code>
+</pre>
 ### 8.9 Transform data
+<pre>
+<code>
     Filter -> Alphabetical -> Cell Data to Point Data
+</code>
+</pre>
 To convert `Cell` data (e.g. hexagons) to `Point` data (that can be used by filters like contour).
 
 ### 8.10 Save current view point
 Click on `camera+` icon to save current view point for future use.
 
 ### 8.11 Python scripting
-    View -> Python Shell
-    Opens a python shell to run *.py python scripts.
+<pre>
+<code>
+    View -> Python Shell (opens a python shell to run *.py python scripts)
+
     Tools -> Start Trace
+</code>
+</pre>
 Can record your modifications as a python script to reuse commands later or in a script.
 
-### 8.12 Save animation
+### 8.12 Save figure
+To save the current figure as a `.png` file (i.e. all render views) it is best to work full screen.
+<pre>
+<code>
+    File -> Save Screenshot
+
+    Click Gear to see all options
+
+    Click Save All Views
+
+    Set Image Resolution to actual screen resolution (e.g., 4480 x 2520)
+
+    Set Font Scaling to Scale Fonts Proportionally
+
+    Click Transparent Background
+
+    Set Compression Level to 0 (no compression)
+
+    Save settings and click OK
+</code>
+</pre>
+You may need to adjust font sizes and colour bar positions after checking the `.png` file. Crop the `.png` file to remove extra blanks space using a utility like `Preview`.
+
+### 8.13 Save animation
+<pre>
+<code>
     File -> Save Animation
+</code>
+</pre>
 Click on `Save All Views` and then save as `.jpeg` (don't click `transparent view`).
 
 Then convert `.jpeg` to `.mov` format usable in keynote (for example):
-
+<pre>
+<code>
     ffmpeg -r fps -i base%4d.jpeg -vcodec mpeg4 -q:v 10 base.mov
-
+</code>
+</pre>
 For example
-
+<pre>
+<code>
     ffmpeg -r 12 -i test.%4d.jpeg -vcodec mpeg4 -q:v 10 test.mov
-
-where: `fps` is the number of frames per second, `base` is the base name of `.jpg` files and `%4d` is the frame numbering
-(e.g. `test.0001.jpeg`, `test.0002.jpeg` etc). 
+</code>
+</pre>
+where: `fps` is the number of frames per second, `base` is the base name of `.jpg` files and `%4d` is the frame numbering (e.g. `test.0001.jpeg`, `test.0002.jpeg` etc). 
 NB: need to include `-start_number` option if first file does not start at zero 0. 
+
 For example:
-
+<pre>
+<code>
     ffmpeg -r 12 -start_number 10 -i test.%4d.jpeg -vcodec mpeg4 --q:v 10 test.mov
+</code>
+</pre>
 
-
-### 8.13 Save state
-To save the state of a session: 
-
+### 8.14 Save state
+To save the complete state of a session (including window layout, dataset names, pipeline, fonts colour bars, etc.) : 
+<pre>
+<code>
     File -> Save State...
+</code>
+</pre>
 To load a saved state: 
-
+<pre>
+<code>
     File -> Load State...
-
-This save all aspects of a session including window layout, colour bars etc.
+</code>
+</pre>
