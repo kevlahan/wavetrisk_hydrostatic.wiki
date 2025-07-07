@@ -857,7 +857,7 @@ Note that for stability `C_visc(S_MASS,S_TEMP,S_DIVU) <= (1/6)`<sup>Laplace orde
 The default value is `C_visc = 1.5e-3` and `C_visc(S_DIVU) = 0.0278` (maximum stable for hyperdiffusion) is recommended to guarantee stability when running the climate test cases with a large range of resolution levels.
 
 ## 8. Paraview visualization
-This section provides some tips and suggestions for visualializing WAVETRISK data, which can be viewed directly on the sphere from the saved `.vtk.tgz` files.
+WAVETRISK saves prognostic variables and some diagnostic variables for each vertical layer in a set of `*.vtk` https://vtk.org format paraview binary files (one for each layer) on initialization and at time intervals specified by `dt_write` (in days). The type of grid is specified by `vtk_grid` which takes the values `"tri"` (triangular grid, default) or `"hex"` (hexagonal grid).  The `tri` format savesa single triangular cell adaptive grid of non-overlapping cells over all active cells at all levels. The `hex` format saves overlapping hexagonal cells for all active cells at all levels. For each data export, vtk files for all layers are compressed into a single `*.vtk.tgz` file. Once uncompressed the vtk data for each layer can be viewed directly in `(x,y,z)` coordinates on paraview as a spherical shell.
 ### 8.1 Selecting objects to display
 Load `vtk` data files. Click on the window and then in the pipeline browser: toggle `eye` icon to left of object to activate or de-activate its display in window. May need to open "Properties" window.
 
