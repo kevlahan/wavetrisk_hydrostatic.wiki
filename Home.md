@@ -826,10 +826,10 @@ The update command should be called by all routines requiring correct node value
 !! The update routine corrects ghost cell values only on `(-(BDRY_THICKNESS-1), BDRY_THICKNESS)`, not `(-BDRY_THICKNESS, BDRY_THICKNESS)`. Therefore, the default value
 <pre>
 <code>
-    BDRY_THICKNESS = 2
+    BDRY_THICKNESS = 3
 </code>
 </pre>   
-ensures that nearest neighbours are correct for nodes evaluated on `(0,1)` (i.e. ghost cells `-1, 2`), which is sufficient provided no routine requires more than one nearest neighbour nodes/edges in each direction at the same level.
+ensures that nearest neighbours are correct for nodes evaluated on `(0,1)` (i.e. ghost cells `-2, 3`), which is sufficient provided no routine requires more than two nearest neighbour nodes/edges in each direction at the same level.
 ### 7.10 Calculations on adapted grid
 
 By default fields are calculated and operators are applied on the `ENTIRE` grid (including at nodes where the result can be obtained by restriction indicated by `mask=12` and adjacent zone nodes indicated by `mask=8` and the results are then over-written by correct values.  (Note that the solution in the adjacent zone at fine scale j+1 are found from values at coarse scale `j` so the values calculated at scale `j+1` are not actually used.)
