@@ -478,7 +478,7 @@ The test case spherical_harmonics provides tools for computing spherical harmoni
 An example matlab m-file `spherical_harmonic_analysis.m` is also provided for visualizing the spectra produced by this test case.
  
 ## 5. Atmosphere model specifics
-The default time integrator is `RK3` and the default CFL number is set to `cfl_num = 0.95`. If `adapt_dt = .true.` the time step is determined based on the smallest value over the grid of `cfl_num * dx / (1/A sum_e(F_e))` w `A` is the hexagon (or pentagon) cell area and `F_e = (|u| + c_s) l_e` is the flux through cell edges, u is the velocity and c_s is the local acoustic wave speed.
+The default time integrator is `RK4` and the default adjustment is set to `cfl_num = 0.95`. If `adapt_dt = .true.` the time step is determined based on the smallest value over the grid of `cfl_num * dx / (1/A sum_e(F_e))` w `A` is the hexagon (or pentagon) cell area and `F_e = (|u| + c_s) l_e` is the flux through cell edges, u is the velocity and c_s is the local acoustic wave speed.
 ### 5.1 Physics models for the atmosphere
 Physics submodels for the atmosphere (e.g. turbulent vertical diffusion of temperature and momentum, seasons, orbit, radiation, convection ) are defined in the directory `~/wavetrisk_hydrostatic/src/physics`.  The atmosphere physics model is turned by including the following line in the test case (see [Section 1.1](#11-climate)):
 <pre>
