@@ -134,7 +134,7 @@ There are two basic sub-models:
 >[ 8.6 Number format](#86-number-format)  
 >[ 8.7 Surface plots](#87-surface-plots)  
 >[ 8.8 Slices through 3D data](#88-slices-through-3d-data)  
->[ 8.9 Set axes (clip)](#markdown-header-89-set-axes)  
+>[ 8.9 Set axes (clip)](#89-set-axes)  
 >[ 8.10 Transform data](#810-transform-data)  
 >[ 8.11 Save current view point](#811-save-current-view-point)  
 >[ 8.12 Python scripting](#812-python-scripting)  
