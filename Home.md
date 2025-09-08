@@ -134,12 +134,13 @@ There are two basic sub-models:
 >[ 8.6 Number format](#86-number-format)  
 >[ 8.7 Surface plots](#87-surface-plots)  
 >[ 8.8 Slices through 3D data](#88-slices-through-3d-data)  
->[ 8.9 Transform data](#89-transform-data)  
->[ 8.10 Save current view point](#810-save-current-view-point)  
->[ 8.11 Python scripting](#811-python-scripting)  
->[ 8.12 Save figure](#812-save-figure)  
->[ 8.13 Save animation](#813-save-animation)  
->[ 8.14 Save state](#814-save-state)  
+>[ 8.9 Set axes (clip)](#markdown-header-89-set-axes)  
+>[ 8.10 Transform data](#810-transform-data)  
+>[ 8.11 Save current view point](#811-save-current-view-point)  
+>[ 8.12 Python scripting](#812-python-scripting)  
+>[ 8.13 Save figure](#813-save-figure)  
+>[ 8.14 Save animation](#814-save-animation)  
+>[ 8.15 Save state](#815-save-state)  
 
 ## 1. Standard test cases
 Test cases are defined in separate subdirectories of `test/` (e.g. `test/climate`).  Each test case consists of three files:
@@ -904,34 +905,52 @@ In `Key` set `Int` to 1 to avoid dim colors.  Could also adjust `Ele` (elevation
 
 ### 8.8 Slices through 3D data
 To view a slice through a 3D dataset (e.g., a horizontal or vertical plane at a specified location):
+
+Load dataset (e.g., `*.vti`), click `Apply` in `Properties`
+
 <pre>
 <code>
-    Load dataset (e.g., *.vti), click Apply in Properties
-
-    Add Slice filter and click open Eye in pipeline
-
-    In Properties panel select Slice type -> Plane
-
-    In Plane parameters panel unclick Show plane and select appropriate direction (X Normal for zonal slice, Y Normal for meridional slice, Z Normal for horizontal slice)
-
-    Click appropriate View direction (-X for zonal slice, -Y for meridional slice, -Z for     horizontal slice)
-  
-    Select depth in Origin boxes (e.g., [0,0,1] for P/Ps = 1 for a horizontal slice)
-
-    Don't forget to rescale vertical data as appropriate (e.g. by factor 100 in z direction for P/Ps data)
-
-    Select variable (e.g., Vorticity)
-
-    In Properties panel check Data Axes Grid, then click Edit and click Gear to get all options. Set font sizes (e.g., 20 for `Title font`, 18 for Axis Labels)
-    
-    Set Axes To Label (e.g., Min-Y, Min-Z)
-
-    In Background unclick Use Color Palette for Background and set background colour to white 
-
-    Click Apply
+    Filter -> Common -> Slice
 </code>
 </pre>
-### 8.9 Transform data
+and click open `Eye` in `pipeline`.
+
+In `Properties` panel select `Slice type -> Plane`
+
+In `Plane` parameters panel unclick `Show plane` and select appropriate direction (`X Normal` for zonal slice, `Y Normal` for meridional slice, `Z Normal` for horizontal slice)
+
+Click appropriate `View` direction (`-X` for zonal slice, `-Y` for meridional slice, `-Z` for horizontal slice)
+  
+Select `depth` in `Origin` boxes (e.g., `[0,0,1` for `P/Ps = 1` for a horizontal slice)
+
+Don't forget to rescale vertical data as appropriate (e.g. by factor 100 in z direction for `P/Ps` data)
+
+Select variable (e.g., `Vorticity`)
+
+In Properties panel check Data Axes Grid, then click Edit and click Gear to get all options. Set font sizes (e.g., 20 for `Title font`, 18 for Axis Labels)
+    
+Set `Axes` To Label (e.g., `Min-Y`, `Min-Z`)
+
+In `Background` unclick Use `Color Palette` for `Backgroun`d and set background colour to `white` 
+
+Click `Apply`
+
+### 8.9 Set axes
+To set bounding axes for a figure you use the `Clip` filter
+<pre>
+<code>
+    Filter -> Common -> Clip
+</code>
+</pre>
+and click on click open `Eye` in `pipeline` to show the `Clip` (unclick other objects in pipeline).  
+
+In `Properties` set `Clip type` to `Box`. 
+
+In `Box parameters` unclick `Show box` and set `Position` (origin) and `Length` appropriately for each direction.  Click `Apply` and select field (e.g. `Vorticity`). 
+
+If the image is blank for a longitude-latitude projection you may need to change the z-direction `Position` and `Length` to ensure the z coordinates of the longitude-latitude projection are included.
+
+### 8.10 Transform data
 <pre>
 <code>
     Filter -> Alphabetical -> Cell Data to Point Data
@@ -939,10 +958,10 @@ To view a slice through a 3D dataset (e.g., a horizontal or vertical plane at a 
 </pre>
 To convert `Cell` data (e.g. hexagons) to `Point` data (that can be used by filters like contour).
 
-### 8.10 Save current view point
+### 8.11 Save current view point
 Click on `camera+` icon to save current view point for future use.
 
-### 8.11 Python scripting
+### 8.12 Python scripting
 <pre>
 <code>
     View -> Python Shell (opens a python shell to run *.py python scripts)
@@ -952,7 +971,7 @@ Click on `camera+` icon to save current view point for future use.
 </pre>
 Can record your modifications as a python script to reuse commands later or in a script.
 
-### 8.12 Save figure
+### 8.13 Save figure
 To save the current figure as a `.png` file (i.e. all render views) it is best to work full screen.
 <pre>
 <code>
@@ -975,7 +994,7 @@ To save the current figure as a `.png` file (i.e. all render views) it is best t
 </pre>
 You may need to adjust font sizes and colour bar positions after checking the `.png` file. Crop the `.png` file to remove extra blanks space using a utility like `Preview`.
 
-### 8.13 Save animation
+### 8.14 Save animation
 <pre>
 <code>
     File -> Save Animation
@@ -1005,7 +1024,7 @@ For example:
 </code>
 </pre>
 
-### 8.14 Save state
+### 8.15 Save state
 To save the complete state of a session (including window layout, dataset names, pipeline, fonts colour bars, etc.) : 
 <pre>
 <code>
