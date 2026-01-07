@@ -174,8 +174,7 @@ see also Zilitinkevich, 1991; Mironov et al., 2000)
 ### 1.11 upwelling 
 Simple wind-driven upwelling/downwelling in a periodic zonal channel. An extension to the sphere of a test case used in ROMS and CROCO. Used in [Kevlahan and Lemarié (GMD 15 2022)](http:doi.org/10.5194/gmd-15-6521-2022).
 ## 2. Compiling
-The compile options and their default values are given at the start of the `Makefile`.
-The code has been tested for the `gfortran` and `ifort` compilers and the `openmpi` and `intelmpi` `mpi` libraries. `gfortran/openmpi` is the recommended choice for portability, because it is the most tested, and because `AMPI` (see below) does not currently work with intel.
+The compile options and their default values are given at the start of the Makefile. Note that the code require gnu compilers.
 
 ### 2.1 Parallel and serial versions flags  
 Parallel:  
@@ -208,7 +207,7 @@ To build for a local machine ("standalone") with gfortran:
 </pre>
 On niagara: `module load NiaEnv/.2022a gcc openmpi autotools`. 
 
-To build for a multi-node machine, e.g. Compute Canada machine niagara, using gfortran (ifort does not work with `AMPI`):
+To build for a multi-node machine, e.g. Compute Canada machine niagara, using gfortran:
 <pre>
 <code>
     module load NiaEnv/.2022a gcc/11.2.0 ucx/1.11.2 openmpi/4.1.2+ucx-1.11.2 openpmix/3.1.5 autotools  
@@ -264,7 +263,6 @@ To compile test case jet using `charm++/AMPI` and `gfortran` with `J5` as the co
     make TEST_CASE=jet PARAM=param_J6 ARCH=ampi F90=gfortran
 </code>
 </pre>
-!! Note that AMPI does not work properly with ifort !!
 
 ## 3. Running  
 ### 3.1 How to prepare working directory  
