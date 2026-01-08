@@ -174,7 +174,7 @@ see also Zilitinkevich, 1991; Mironov et al., 2000)
 ### 1.11 upwelling 
 Simple wind-driven upwelling/downwelling in a periodic zonal channel. An extension to the sphere of a test case used in ROMS and CROCO. Used in [Kevlahan and Lemarié (GMD 15 2022)](http:doi.org/10.5194/gmd-15-6521-2022).
 ## 2. Compiling
-The compile options and their default values are given at the start of the Makefile. Note that the code require gnu compilers.
+The compile options and their default values are given at the start of the `Makefile`. Note that WAVETRISK requires the gnu compiler collection. WAVETRISK is generally Fortran 2008 compliant.
 
 ### 2.1 Parallel and serial versions flags  
 Parallel:  
