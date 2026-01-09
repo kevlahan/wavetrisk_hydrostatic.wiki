@@ -180,19 +180,19 @@ The compile options and their default values are given at the start of the `Make
 Parallel:  
 <pre>
 <code>
-    ARCH=mpi  (default load balancing and checkpointing) 
-    ARCH=ampi (AMPI load balancing and checkpointing)
+    MODE=mpi  (default load balancing and checkpointing) 
+    MODE=ampi (AMPI load balancing and checkpointing)
 </code>
 </pre>
-Serial (rimarily for testing:  
+Serial (primarily for testing:  
 <pre>
 <code>
-    ARCH=ser 
+   MODE=ser 
 </code>
 </pre>
 ### 2.2 Load balancing   
-`ARCH=mpi` (default) rebalances the computational load statically at each checkpoint using a simple next fit algorithm.   
-`ARCH=ampi` uses `charm++/AMPI` to check the load and rebalance dynamically if necessary every `irebalance` time steps.   To use `AMPI` you first need to install the `charm++/AMPI` library as follows:  
+`MODE=mpi` (default) rebalances the computational load statically at each checkpoint using a simple next fit algorithm.   
+`MODE=ampi` uses `charm++/AMPI` to check the load and rebalance dynamically if necessary every `irebalance` time steps.   To use `AMPI` you first need to install the `charm++/AMPI` library as follows:  
 <pre>
 <code>
     git clone https://github.com/UIUC-PPL/charm 
@@ -260,7 +260,7 @@ To compile test case climate using the `Held-Suarez` physics model and NCAR topo
 To compile test case jet using `charm++/AMPI` and `gfortran` with `J5` as the coarsest grid:
 <pre>
 <code>
-    make TEST_CASE=jet PARAM=param_J6 ARCH=ampi F90=gfortran
+    make TEST_CASE=jet PARAM=param_J6 MODE=ampi F90=gfortran
 </code>
 </pre>
 
@@ -313,7 +313,7 @@ Even though non-significant patches are deleted, the adaptive grid always ensure
 
 Data is written for post processing by routines `io.f90/write_primal` and `io.f90/write_dual` at an interval defined by the test case. Only significant cells are saved (i.e. cells in the active zone plus adjacent zone).
 ### 3.3 mpi examples  
-1. With `ARCH=mpi`, to run test case climate with input file `climate.in` on a local machine with shared memory 40 cores
+1. With `MODE=mpi`, to run test case climate with input file `climate.in` on a local machine with shared memory 40 cores
 <pre>
 <code>
     mpirun -n 40 ./climate HS.in
