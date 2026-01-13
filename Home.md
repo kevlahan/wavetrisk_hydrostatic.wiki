@@ -174,7 +174,7 @@ see also Zilitinkevich, 1991; Mironov et al., 2000)
 ### 1.11 upwelling 
 Simple wind-driven upwelling/downwelling in a periodic zonal channel. An extension to the sphere of a test case used in ROMS and CROCO. Used in [Kevlahan and Lemarié (GMD 15 2022)](http:doi.org/10.5194/gmd-15-6521-2022).
 ## 2. Compiling
-The compile options and their default values are given at the start of the `Makefile`. Note that WAVETRISK requires the gnu compiler collection. WAVETRISK is generally Fortran 2008 compliant.
+The compile options and their default values are given at the start of the `Makefile`. Note that WAVETRISK requires the gnu compiler collection. WAVETRISK is generally Fortran 2008 compliant. WAVETRISK requires the lapack and netcdf libraries (and shtools/fftw for the spherical harmonics post-processing test case).
 
 ### 2.1 Parallel and serial versions flags  
 Parallel:  
@@ -566,13 +566,7 @@ This generates the following topography data file (example for min_level=6, max_
 This multiscale topography data can be used with a test case compiled with `PARAM=param_J6` and `max_level` less than or equal to `8`.
 
                         
-3. The test case using the NCAR data (e.g. climate) must set the flag
-<pre>
-<code>
-    NCAR_topo = .true.
-</code>
-</pre>
-to read in the `.nc` file generated in Step 2 to assign the topography data to the `type(Topo_Array) topography_data`, which must have the same `max_level` and domain configuration as the WAVETRISK grid that generated the data in Step 1.  The test case using the NCAR data must be compiled with the flag `TOPO=true` and the modules `netcdff` must be loaded when compiling and running.
+3. The topography data to the `type(Topo_Array) topography_data`, which must have the same `max_level` and domain configuration as the WAVETRISK grid that generated the data in Step 1.  The test case using the NCAR data must be compiled with the flag `TOPO=true` and the modules `netcdff` must be loaded when compiling and running.
 ### 5.3 Subgrid scale orography model (SSO)
 SSO parameterization based on ([Lott and Miller 1997](http:doi.org/10.1002/qj.49712353704), [Japanese Meteorological Agency 2019](http://www.jma.go.jp/jma/jma-eng/jma-center/nwp/outline2019-nwp/pdf/outline2019_03.pdf)). Applicable in the case where there is a large scale separation between the underlying topography data (e.g. NCAR global model) and the finest horizontal grid resolution. This allows the blocking and wave drag effect of unresolved topography to be approximated using the mean and variance of the subgrid scale topography data over a computational grid cell. The `sso` model is activated using the flag
 <pre>
