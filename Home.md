@@ -195,8 +195,9 @@ Serial (primarily for testing:
 `MODE=ampi` uses `charm++/AMPI` to check the load and rebalance dynamically if necessary every `irebalance` time steps.   To use `AMPI` you first need to install the `charm++/AMPI` library as follows:  
 <pre>
 <code>
-    git clone https://github.com/UIUC-PPL/charm 
-    cd charm/ 
+    git clone https://github.com/UIUC-PPL/charm
+    cd charm
+    git checkout v8.0.0
 </code>
 </pre>
 To build for a local machine ("standalone") with gfortran:
